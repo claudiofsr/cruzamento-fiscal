@@ -1,0 +1,33 @@
+[package]
+name = "cruzamento_fiscal"
+version = "0.1.0"
+edition = "2024"
+description = "cruza a EFD Contribuições com os Documentos Fiscais Eletrônicos"
+authors = ["Claudio F S Rodrigues <claudiofsrodrigues@gmail.com>"]
+
+[[bin]]
+name = "cruzamento-fiscal"
+path = "src/main.rs"
+
+[dependencies]
+blake3 = "1.8"
+clap = { version = "4.6", features = ["derive"] }
+csv = "1.4"
+execution-time = "0.3"
+rayon = "1.12"
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "2.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+overflow-checks = true
+panic = "abort"
+strip = "symbols"
+
+[profile.dev]
+opt-level = 1
